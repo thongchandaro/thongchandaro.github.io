@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>thongchandaro — Social Hub</title>
+  <meta name="description" content="Connect with me on TikTok, YouTube, Instagram, Facebook, Telegram, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Plus Jakarta Sans', 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+      --radius-xl: 24px; --radius-lg: 18px; --radius-md: 14px; --radius-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-fast: 180ms var(--ease-out); --transition-med: 280ms var(--ease-out);
+    }
+    [data-theme="dark"] {
+      --bg-base: #090912;
+      --bg-gradient: radial-gradient(circle at 20% 10%, #171333 0%, #090912 52%, #07090f 100%);
+      --orb-1: rgba(124,58,237,.28); --orb-2: rgba(14,165,233,.22); --orb-3: rgba(236,72,153,.16);
+      --glass-bg: rgba(255,255,255,.05); --glass-bg-hover: rgba(255,255,255,.085);
+      --glass-border: rgba(255,255,255,.10); --glass-border-hover: rgba(255,255,255,.20);
+      --glass-shadow: 0 12px 36px rgba(0,0,0,.32);
+      --text-primary: #f5f7ff; --text-secondary: rgba(226,232,248,.72); --text-muted: rgba(203,213,235,.50);
+      --chip-bg: rgba(255,255,255,.06); --chip-border: rgba(255,255,255,.10);
+      --btn-primary-bg: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #0ea5e9 100%);
+      --btn-primary-text: #ffffff;
+      --btn-ghost-bg: rgba(255,255,255,.06); --btn-ghost-hover: rgba(255,255,255,.12);
+      --drawer-bg: rgba(15,16,28,.94); --input-bg: rgba(255,255,255,.06);
+      --input-border: rgba(255,255,255,.12); --input-focus: #8b5cf6;
+      --toast-bg: rgba(24,24,42,.94); --toast-border: rgba(255,255,255,.14);
+      --ring-glow: rgba(139,92,246,.45); --status-dot: #34d399; --verified: #38bdf8;
+    }
+    [data-theme="light"] {
+      --bg-base: #f2f4fb;
+      --bg-gradient: radial-gradient(circle at 18% 8%, #e9eeff 0%, #f4f6fc 48%, #f8fafc 100%);
+      --orb-1: rgba(139,92,246,.18); --orb-2: rgba(56,189,248,.18); --orb-3: rgba(244,114,182,.14);
+      --glass-bg: rgba(255,255,255,.72); --glass-bg-hover: rgba(255,255,255,.92);
+      --glass-border: rgba(15,23,42,.08); --glass-border-hover: rgba(15,23,42,.15);
+      --glass-shadow: 0 10px 30px rgba(15,23,42,.07);
+      --text-primary: #0f172a; --text-secondary: rgba(30,41,59,.74); --text-muted: rgba(51,65,85,.56);
+      --chip-bg: rgba(15,23,42,.045); --chip-border: rgba(15,23,42,.08);
+      --btn-primary-bg: linear-gradient(135deg, #6d28d9 0%, #4338ca 55%, #0284c7 100%);
+      --btn-primary-text: #ffffff;
+      --btn-ghost-bg: rgba(255,255,255,.78); --btn-ghost-hover: rgba(255,255,255,.98);
+      --drawer-bg: rgba(255,255,255,.96); --input-bg: rgba(15,23,42,.04);
+      --input-border: rgba(15,23,42,.12); --input-focus: #6d28d9;
+      --toast-bg: rgba(15,23,42,.92); --toast-border: rgba(255,255,255,.12);
+      --ring-glow: rgba(109,40,217,.28); --status-dot: #10b981; --verified: #0284c7;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: var(--font-sans); background-color: var(--bg-base); background-image: var(--bg-gradient);
+      background-attachment: fixed; color: var(--text-primary); min-height: 100vh; line-height: 1.55;
+      overflow-x: hidden; transition: background-color 320ms ease, color 320ms ease;
+    }
+    html[lang="km"] body { line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    .ambient-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(84px); opacity: .9; animation: floatOrb 18s ease-in-out infinite alternate; }
+    .orb-1 { width: min(460px,85vw); height: min(460px,85vw); background: var(--orb-1); top: -120px; left: -100px; }
+    .orb-2 { width: min(420px,80vw); height: min(420px,80vw); background: var(--orb-2); top: 32%; right: -130px; animation-delay: -6s; animation-duration: 22s; }
+    .orb-3 { width: min(360px,75vw); height: min(360px,75vw); background: var(--orb-3); bottom: -100px; left: 18%; animation-delay: -11s; animation-duration: 20s; }
+    @keyframes floatOrb { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(28px,22px,0) scale(1.08); } }
+    .page-shell { position: relative; z-index: 1; width: 100%; max-width: 520px; margin: 0 auto; padding: 18px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+    @media (min-width: 640px) { .page-shell { padding: 32px 20px 60px; gap: 18px; } }
+    .glass { background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--glass-shadow); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; animation: fadeUp 540ms var(--ease-out) forwards; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; max-width: 58%; overflow: hidden; text-overflow: ellipsis; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--status-dot); box-shadow: 0 0 0 4px rgba(52,211,153,.18); flex-shrink: 0; animation: pulseDot 2.4s ease-in-out infinite; }
+    @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 3px rgba(52,211,153,.18); } 50% { box-shadow: 0 0 0 6px rgba(52,211,153,.08); } }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn { height: 36px; min-width: 36px; padding: 0 10px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast); }
+    .icon-btn:hover { background: var(--glass-bg-hover); border-color: var(--glass-border-hover); color: var(--text-primary); transform: translateY(-1px); }
+    .icon-btn:active { transform: translateY(0) scale(.97); }
+    .icon-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .profile-card { border-radius: var(--radius-xl); padding: 28px 22px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }
+    .profile-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 92px; background: linear-gradient(135deg, rgba(124,58,237,.22), rgba(14,165,233,.16), rgba(236,72,153,.12)); mask-image: linear-gradient(to bottom, black 20%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 100%); pointer-events: none; }
+    .avatar-ring { position: relative; width: 100px; height: 100px; padding: 3px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6 0%, #38bdf8 50%, #ec4899 100%); box-shadow: 0 10px 28px var(--ring-glow); margin-bottom: 14px; transition: transform var(--transition-med); }
+    .avatar-ring:hover { transform: scale(1.03); }
+    .avatar-inner { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: linear-gradient(135deg, #1e1b4b, #312e81 55%, #0e7490); display: flex; align-items: center; justify-content: center; color: #f8fafc; font-size: 32px; font-weight: 800; letter-spacing: -.02em; user-select: none; border: 3px solid var(--bg-base); }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    .name-row { display: inline-flex; align-items: center; justify-content: center; gap: 7px; max-width: 100%; }
+    .profile-name { font-size: 24px; font-weight: 800; letter-spacing: -.025em; line-height: 1.25; color: var(--text-primary); }
+    .verified-badge { width: 20px; height: 20px; color: var(--verified); flex-shrink: 0; }
+    .profile-meta { margin-top: 4px; display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .profile-meta .sep { opacity: .5; }
+    .profile-bio { margin-top: 12px; max-width: 400px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.6; }
+    .profile-actions { margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: var(--radius-pill); background: var(--btn-primary-bg); color: var(--btn-primary-text); font-size: 13.5px; font-weight: 600; box-shadow: 0 8px 20px rgba(99,102,241,.28); transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(99,102,241,.38); filter: brightness(1.06); }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: var(--radius-pill); background: var(--btn-ghost-bg); border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 13.5px; font-weight: 600; transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast); }
+    .btn-secondary:hover { background: var(--btn-ghost-hover); border-color: var(--glass-border-hover); transform: translateY(-2px); }
+    .btn-primary svg, .btn-secondary svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .highlights-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+    .stat-card { border-radius: var(--radius-md); padding: 13px 10px; text-align: center; transition: transform var(--transition-fast), border-color var(--transition-fast); }
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--glass-border-hover); }
+    .stat-value { font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: var(--text-primary); }
+    .stat-label { margin-top: 2px; font-size: 11.5px; font-weight: 500; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .section-label { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+    html[lang="km"] .section-label { letter-spacing: .01em; text-transform: none; font-size: 13px; }
+    .links-list { display: flex; flex-direction: column; gap: 11px; }
+    .link-card { --accent: #8b5cf6; --accent-soft: rgba(139,92,246,.16); --accent-border: rgba(139,92,246,.45); position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--radius-lg); background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--glass-shadow); overflow: hidden; transition: transform var(--transition-med), border-color var(--transition-med), background var(--transition-med), box-shadow var(--transition-med); }
+    .link-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 55%); opacity: 0; transition: opacity var(--transition-med); pointer-events: none; }
+    .link-card:hover { transform: translateY(-2px); background: var(--glass-bg-hover); border-color: var(--accent-border); box-shadow: 0 14px 32px rgba(0,0,0,.24), 0 0 0 1px var(--accent-soft); }
+    .link-card:hover::before { opacity: 1; }
+    .link-icon-wrap { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--chip-bg); border: 1px solid var(--chip-border); color: var(--text-primary); flex-shrink: 0; transition: background var(--transition-med), border-color var(--transition-med), color var(--transition-med), transform var(--transition-med); }
+    .link-icon-wrap svg { width: 22px; height: 22px; }
+    .link-card:hover .link-icon-wrap { background: var(--accent-bg, var(--accent)); border-color: transparent; color: #fff; transform: scale(1.06) rotate(-2deg); }
+    .link-content { position: relative; z-index: 1; flex: 1; min-width: 0; }
+    .link-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .link-name { font-size: 15.5px; font-weight: 700; color: var(--text-primary); line-height: 1.25; }
+    .link-handle { font-size: 12px; font-weight: 600; color: var(--text-muted); padding: 2px 8px; border-radius: var(--radius-pill); background: var(--chip-bg); border: 1px solid var(--chip-border); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .link-subtitle { margin-top: 3px; font-size: 13px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link-arrow { position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); flex-shrink: 0; transition: color var(--transition-fast), transform var(--transition-fast), background var(--transition-fast); }
+    .link-arrow svg { width: 18px; height: 18px; }
+    .link-card:hover .link-arrow { color: var(--text-primary); background: var(--chip-bg); transform: translateX(3px); }
+    .platform-tiktok { --accent: #ff0050; --accent-bg: linear-gradient(135deg,#0f172a,#ff0050); --accent-soft: rgba(255,0,80,.14); --accent-border: rgba(255,0,80,.44); }
+    .platform-youtube { --accent: #ff0033; --accent-bg: linear-gradient(135deg,#dc2626,#ff0033); --accent-soft: rgba(255,0,51,.14); --accent-border: rgba(255,0,51,.42); }
+    .platform-instagram { --accent: #dd2a7b; --accent-bg: linear-gradient(135deg,#f58529,#dd2a7b 52%,#8134af); --accent-soft: rgba(221,42,123,.15); --accent-border: rgba(221,42,123,.44); }
+    .platform-facebook { --accent: #1877f2; --accent-bg: linear-gradient(135deg,#1877f2,#0a66c2); --accent-soft: rgba(24,119,242,.15); --accent-border: rgba(24,119,242,.44); }
+    .platform-telegram { --accent: #229ed9; --accent-bg: linear-gradient(135deg,#229ed9,#0284c7); --accent-soft: rgba(34,158,217,.15); --accent-border: rgba(34,158,217,.44); }
+    .platform-website { --accent: #8b5cf6; --accent-bg: linear-gradient(135deg,#7c3aed,#06b6d4); --accent-soft: rgba(139,92,246,.16); --accent-border: rgba(139,92,246,.44); }
+    .about-card { border-radius: var(--radius-lg); padding: 18px 18px 16px; }
+    .about-title { font-size: 14px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .about-title svg { width: 16px; height: 16px; color: var(--verified); }
+    .about-text { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+    .tags-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag-chip { padding: 5px 11px; border-radius: var(--radius-pill); background: var(--chip-bg); border: 1px solid var(--chip-border); font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .footer { text-align: center; padding: 10px 0 4px; font-size: 12.5px; color: var(--text-muted); }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); padding: 10px 18px; border-radius: var(--radius-pill); background: var(--toast-bg); border: 1px solid var(--toast-border); color: #f8fafc; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity 220ms ease, transform 260ms var(--ease-out); z-index: 60; white-space: nowrap; max-width: calc(100vw - 32px); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast svg { width: 16px; height: 16px; color: #34d399; flex-shrink: 0; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.56); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 240ms ease; z-index: 40; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; width: min(400px,100vw); height: 100%; background: var(--drawer-bg); border-left: 1px solid var(--glass-border); backdrop-filter: blur(22px); box-shadow: -12px 0 40px rgba(0,0,0,.32); transform: translateX(100%); transition: transform 300ms var(--ease-out); z-index: 50; display: flex; flex-direction: column; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header { padding: 18px 20px; border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .drawer-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+    .drawer-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .field-input, .field-textarea { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-primary); font-size: 13.5px; outline: none; }
+    .field-textarea { resize: vertical; min-height: 68px; line-height: 1.5; }
+    .drawer-divider { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--glass-border); }
+    .link-editor-item { padding: 12px; border-radius: 12px; background: var(--chip-bg); border: 1px solid var(--chip-border); display: flex; flex-direction: column; gap: 8px; }
+    .link-editor-head { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
+    .drawer-footer { padding: 14px 20px 18px; border-top: 1px solid var(--glass-border); display: flex; gap: 10px; }
+    .drawer-footer .btn-primary { flex: 1; }
+    @media (max-width: 420px) {
+      .profile-card { padding: 24px 16px 20px; }
+      .profile-name { font-size: 21px; }
+      .link-card { padding: 12px 13px; gap: 12px; }
+      .link-icon-wrap { width: 42px; height: 42px; border-radius: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  </div>
+  <main class="page-shell">
+    <header class="topbar reveal" style="animation-delay:20ms">
+      <div class="status-pill glass" id="statusPill"><span class="status-dot"></span><span id="statusText">Open for collabs</span></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="langToggle" type="button"><span id="langLabel">ខ្មែរ</span></button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
+        <button class="icon-btn" id="editToggle" type="button" aria-label="Customize profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
+      </div>
+    </header>
+    <section class="profile-card glass reveal" style="animation-delay:80ms">
+      <div class="avatar-ring"><div class="avatar-inner" id="avatarContainer">TC</div></div>
+      <div class="name-row">
+        <h1 class="profile-name" id="profileName">thongchandaro</h1>
+        <svg class="verified-badge" id="verifiedBadge" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.2-.2 1.1 3 2.8 1.6-.6 3.1 1.6 2.8-2.2 2.3-.2 3.2-3.1.8-1.8 2.6-3-1.2-3 1.2-1.8-2.6-3.1-.8-.2-3.2L1.5 14.4l1.6-2.8-.6-3.1 2.8-1.6 1.1-3 3.2.2L12 2zm-1.1 13.7l5.3-5.3-1.4-1.4-3.9 3.9-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg>
+      </div>
+      <div class="profile-meta"><span id="profileHandle">@thongchandaro</span><span class="sep">•</span><span id="profileLocation">Phnom Penh, Cambodia</span></div>
+      <p class="profile-bio" id="profileBio">Digital creator &amp; storyteller sharing videos, ideas, and daily moments. Follow along on every platform below.</p>
+      <div class="profile-actions">
+        <button class="btn-primary" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span id="shareBtnText">Share / Copy Link</span></button>
+        <a class="btn-secondary" id="emailBtn" href="mailto:darotk1@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span id="emailBtnText">Email</span></a>
+      </div>
+    </section>
+    <section class="highlights-grid reveal" style="animation-delay:140ms" id="highlightsGrid"></section>
+    <div class="section-label reveal" style="animation-delay:180ms"><span id="linksSectionTitle">Connect &amp; Follow</span><span id="linksCount">6 links</span></div>
+    <nav class="links-list" id="linksList" aria-label="Social media links"></nav>
+    <section class="about-card glass reveal" style="animation-delay:340ms" id="aboutCard">
+      <h2 class="about-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span id="aboutTitle">About Me</span></h2>
+      <p class="about-text" id="aboutText"></p>
+      <div class="tags-row" id="aboutTags"></div>
+    </section>
+    <footer class="footer reveal" style="animation-delay:380ms"><p id="footerText">© 2026 thongchandaro. All rights reserved.</p></footer>
+  </main>
+  <div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span id="toastText">Link copied!</span></div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="editDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div><div class="drawer-title" id="drawerTitle">Customize Preview</div><div class="drawer-subtitle" id="drawerSubtitle">Edit live, then copy CONFIG into index.html</div></div>
+      <button class="icon-btn" id="drawerClose" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <div class="field-group"><label class="field-label" for="inpName">Display Name</label><input class="field-input" id="inpName" type="text" placeholder="thongchandaro" /></div>
+      <div class="field-group"><label class="field-label" for="inpHandle">Handle</label><input class="field-input" id="inpHandle" type="text" placeholder="@thongchandaro" /></div>
+      <div class="field-group"><label class="field-label" for="inpLocation">Location</label><input class="field-input" id="inpLocation" type="text" placeholder="Phnom Penh, Cambodia" /></div>
+      <div class="field-group"><label class="field-label" for="inpAvatar">Avatar Image URL</label><input class="field-input" id="inpAvatar" type="text" placeholder="avatar.jpg" /></div>
+      <div class="field-group"><label class="field-label" for="inpBio">Bio</label><textarea class="field-textarea" id="inpBio"></textarea></div>
+      <div class="field-group"><label class="field-label" for="inpEmail">Email</label><input class="field-input" id="inpEmail" type="email" placeholder="darotk1@gmail.com" /></div>
+      <div class="drawer-divider">Social Links</div>
+      <div id="linksEditorContainer" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn-secondary" id="resetConfigBtn" type="button">Reset</button>
+      <button class="btn-primary" id="copyConfigBtn" type="button">Copy CONFIG</button>
+    </div>
+  </aside>
+  <script>
+    const CONFIG = {
+      defaultTheme: "dark",
+      defaultLang: "en",
+      verified: true,
+      name: { en: "thongchandaro", km: "thongchandaro" },
+      initials: "TC",
+      avatarUrl: "avatar.jpg", // Upload your photo as avatar.jpg in the same GitHub folder
+      handle: "@thongchandaro",
+      location: { en: "Phnom Penh, Cambodia", km: "ភ្នំពេញ កម្ពុជា" },
+      status: { en: "Open for collabs", km: "បើកទទួលការសហការ" },
+      bio: {
+        en: "Digital creator & storyteller sharing videos, ideas, and daily moments. Follow along on every platform below.",
+        km: "អ្នកបង្កើតមាតិកាឌីជីថល ចែករំលែកវីដេអូ គំនិត និងពេលវេលាប្រចាំថ្ងៃ។ តាមដានខ្ញុំនៅលើបណ្តាញខាងក្រោម។"
+      },
+      email: "darotk1@gmail.com",
+      showHighlights: true,
+      highlights: [
+        { value: "6+", label: { en: "Platforms", km: "បណ្តាញសង្គម" } },
+        { value: "Weekly", label: { en: "New Content", km: "មាតិកាថ្មី" } },
+        { value: "KH / EN", label: { en: "Languages", km: "ភាសា" } }
+      ],
+      links: [
+        { id: "tiktok", platform: "tiktok", name: "TikTok", handle: "@rozenzy", url: "https://www.tiktok.com/@rozenzy", subtitle: { en: "Short videos, clips & daily trends", km: "វីដេអូខ្លីៗ និងមាតិកាថ្មីៗប្រចាំថ្ងៃ" } },
+        { id: "youtube", platform: "youtube", name: "YouTube", handle: "@rozenzy.1", url: "https://youtube.com/@rozenzy.1?si=E1WlKP0T8A1ddezL", subtitle: { en: "Full videos, tutorials & vlogs", km: "វីដេអូពេញ មេរៀន និងវ្ល៉ុក" } },
+        { id: "instagram", platform: "instagram", name: "Instagram", handle: "@thongchandaro", url: "https://www.instagram.com/thongchandaro?dmpr=b3ZvMHYxYzk5dmgx&utm_source=qr", subtitle: { en: "Photos, reels & behind-the-scenes", km: "រូបថត រីល និងរូបភាពក្រោយឆាក" } },
+        { id: "facebook", platform: "facebook", name: "Facebook", handle: "thongchandaro", url: "https://www.facebook.com/share/1JV5wTnWzi/?mibextid=wwXIfr", subtitle: { en: "Updates, community posts & live", km: "ព័ត៌មានថ្មីៗ សហគមន៍ និងឡាយផ្ទាល់" } },
+        { id: "telegram", platform: "telegram", name: "Telegram", handle: "@thongchandaro", url: "https://t.me/thongchandaro", subtitle: { en: "Direct chat & quick inquiries", km: "ទាក់ទងផ្ទាល់ និងសាកសួរព័ត៌មាន" } },
+        { id: "website", platform: "website", name: "Website", handle: "thongchandaro.com", url: "https://thongchandaro.com", subtitle: { en: "Portfolio, projects & featured links", km: "ស្នាដៃ គម្រោង និងតំណភ្ជាប់ពិសេស" } }
+      ],
+      about: {
+        enabled: true,
+        title: { en: "About Me", km: "អំពីខ្ញុំ" },
+        text: {
+          en: "Thanks for stopping by! This hub brings all my social channels together in one place. Feel free to message me on Telegram or email for collaborations, questions, or just to say hi.",
+          km: "សូមអរគុណសម្រាប់ការចូលទស្សនា! ទំព័រនេះប្រមូលផ្តុំបណ្តាញសង្គមទាំងអស់របស់ខ្ញុំនៅកន្លែងតែមួយ។ អាចទាក់ទងមកខ្ញុំតាម Telegram ឬ Email សម្រាប់ការសហការ ឬសាកសួរ។"
+        },
+        tags: { en: ["Content Creator", "Video", "Tech", "Lifestyle"], km: ["អ្នកបង្កើតមាតិកា", "វីដេអូ", "បច្ចេកវិទ្យា", "របៀបរស់នៅ"] }
+      }
+    };
+
+    const UI_TEXT = {
+      en: { shareBtn: "Share / Copy Link", emailBtn: "Email", linksTitle: "Connect & Follow", linkCount: n => `${n} ${n===1?"link":"links"}`, langSwitch: "ខ្មែរ", copiedLink: "Profile link copied!", copiedConfig: "CONFIG copied!", resetDone: "Reset to default CONFIG", copyright: (y,n) => `© ${y} ${n}. All rights reserved.`, drawerTitle: "Customize Preview", drawerSubtitle: "Edit live, then copy CONFIG into index.html" },
+      km: { shareBtn: "ចែករំលែក / ចម្លងតំណ", emailBtn: "អ៊ីមែល", linksTitle: "តាមដាន និងទាក់ទង", linkCount: n => `${n} តំណភ្ជាប់`, langSwitch: "EN", copiedLink: "បានចម្លងតំណភ្ជាប់រួចរាល់!", copiedConfig: "បានចម្លង CONFIG រួចរាល់!", resetDone: "បានកំណត់ទៅលំនាំដើមវិញ", copyright: (y,n) => `© ${y} ${n}។ រក្សាសិទ្ធិគ្រប់យ៉ាង។`, drawerTitle: "កែសម្រួលមើលជាមុន", drawerSubtitle: "កែសម្រួលផ្ទាល់ រួចចម្លង CONFIG ដាក់ក្នុង index.html" }
+    };
+    const ICONS = {
+      tiktok: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+      facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>`,
+      telegram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.66a1.15 1.15 0 0 0-1.22-.2L2.63 11.75c-.86.34-.85 1.56.01 1.88l4.53 1.7 1.78 5.23c.24.71 1.12.92 1.65.39l2.44-2.46 4.74 3.49c.63.46 1.52.12 1.69-.64l3.18-15.49a1.16 1.16 0 0 0-.71-1.19zM9.2 14.3l8.67-5.44c.22-.14.44.16.25.33l-7.14 6.45-.28 3.24-1.5-4.58z"/></svg>`,
+      website: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+      arrow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+      sun: `<circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>`,
+      moon: `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`
+    };
+    const STORAGE_KEY_THEME = "social_hub_theme", STORAGE_KEY_LANG = "social_hub_lang";
+    const storageGet = (k, f) => { try { const v = localStorage.getItem(k); return v !== null ? v : f; } catch { return f; } };
+    const storageSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+    const cloneConfig = o => JSON.parse(JSON.stringify(o));
+    const pickLang = (v, l) => (v && typeof v === "object" && !Array.isArray(v)) ? (v[l] || v.en || v.km || "") : (v || "");
+    function safeUrl(url) {
+      if (!url) return "#";
+      const t = String(url).trim();
+      if (/^(https?:\/\/|mailto:|tel:|data:image\/|\.{0,2}\/)/i.test(t)) return t;
+      if (!t.includes(":") && /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(t)) return t;
+      return "https://" + t.replace(/^\/+/, "");
+    }
+    const getInitials = (n, fb) => { const p = String(n||"").trim().split(/\s+/).filter(Boolean); return p.length>=2 ? (p[0][0]+p[1][0]).toUpperCase() : (p[0]?p[0].slice(0,2).toUpperCase():(fb||"TC")); };
+    let activeConfig = cloneConfig(CONFIG), currentTheme = storageGet(STORAGE_KEY_THEME, CONFIG.defaultTheme), currentLang = storageGet(STORAGE_KEY_LANG, CONFIG.defaultLang), toastTimer = null;
+    function showToast(m) { const t = document.getElementById("toast"); document.getElementById("toastText").textContent = m; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600); }
+    function copyText(t) { return (navigator.clipboard && navigator.clipboard.writeText) ? navigator.clipboard.writeText(t).catch(() => fallbackCopy(t)) : fallbackCopy(t); }
+    function fallbackCopy(t) { return new Promise((res, rej) => { const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy") ? res() : rej(); } catch (e) { rej(e); } finally { document.body.removeChild(ta); } }); }
+    function applyTheme(th) { currentTheme = th === "light" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", currentTheme); document.getElementById("themeIcon").innerHTML = currentTheme === "dark" ? ICONS.sun : ICONS.moon; storageSet(STORAGE_KEY_THEME, currentTheme); }
+    function renderAvatar() {
+      const c = document.getElementById("avatarContainer"), n = pickLang(activeConfig.name, currentLang), init = activeConfig.initials || getInitials(n, "TC"), u = (activeConfig.avatarUrl || "").trim();
+      c.innerHTML = "";
+      if (u) { const img = document.createElement("img"); img.src = safeUrl(u); img.alt = n; img.addEventListener("error", () => { c.textContent = init; }); c.appendChild(img); }
+      else c.textContent = init;
+    }
+    function renderPage() {
+      const ui = UI_TEXT[currentLang] || UI_TEXT.en, name = pickLang(activeConfig.name, currentLang);
+      document.documentElement.setAttribute("lang", currentLang);
+      document.title = `${name} — Social Hub`;
+      const st = pickLang(activeConfig.status, currentLang);
+      document.getElementById("statusText").textContent = st;
+      document.getElementById("statusPill").style.visibility = st ? "visible" : "hidden";
+      document.getElementById("langLabel").textContent = ui.langSwitch;
+      renderAvatar();
+      document.getElementById("profileName").textContent = name;
+      document.getElementById("verifiedBadge").style.display = activeConfig.verified ? "inline-block" : "none";
+      document.getElementById("profileHandle").textContent = activeConfig.handle || "";
+      document.getElementById("profileLocation").textContent = pickLang(activeConfig.location, currentLang);
+      document.getElementById("profileBio").textContent = pickLang(activeConfig.bio, currentLang);
+      document.getElementById("shareBtnText").textContent = ui.shareBtn;
+      document.getElementById("emailBtnText").textContent = ui.emailBtn;
+      const eb = document.getElementById("emailBtn");
+      eb.style.display = activeConfig.email ? "inline-flex" : "none";
+      if (activeConfig.email) eb.href = `mailto:${activeConfig.email.trim()}`;
+      const hg = document.getElementById("highlightsGrid");
+      if (activeConfig.showHighlights && activeConfig.highlights?.length) {
+        hg.style.display = "grid"; hg.innerHTML = "";
+        activeConfig.highlights.forEach(h => {
+          const d = document.createElement("div"); d.className = "stat-card glass";
+          d.innerHTML = `<div class="stat-value"></div><div class="stat-label"></div>`;
+          d.children[0].textContent = h.value; d.children[1].textContent = pickLang(h.label, currentLang);
+          hg.appendChild(d);
+        });
+      } else hg.style.display = "none";
+      document.getElementById("linksSectionTitle").textContent = ui.linksTitle;
+      const links = activeConfig.links || [];
+      document.getElementById("linksCount").textContent = ui.linkCount(links.length);
+      const ll = document.getElementById("linksList"); ll.innerHTML = "";
+      links.forEach((l, i) => {
+        const k = (l.platform || "website").toLowerCase(), a = document.createElement("a");
+        a.className = `link-card platform-${k} reveal`; a.style.animationDelay = `${200 + i * 45}ms`;
+        a.href = safeUrl(l.url); a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.innerHTML = `<div class="link-icon-wrap">${ICONS[k] || ICONS.website}</div><div class="link-content"><div class="link-title-row"><span class="link-name"></span>${l.handle ? '<span class="link-handle"></span>' : ''}</div><div class="link-subtitle"></div></div><div class="link-arrow">${ICONS.arrow}</div>`;
+        a.querySelector(".link-name").textContent = l.name;
+        if (l.handle) a.querySelector(".link-handle").textContent = l.handle;
+        a.querySelector(".link-subtitle").textContent = pickLang(l.subtitle, currentLang);
+        ll.appendChild(a);
+      });
+      const ac = document.getElementById("aboutCard");
+      if (activeConfig.about?.enabled) {
+        ac.style.display = "block";
+        document.getElementById("aboutTitle").textContent = pickLang(activeConfig.about.title, currentLang);
+        document.getElementById("aboutText").textContent = pickLang(activeConfig.about.text, currentLang);
+        const tr = document.getElementById("aboutTags"); tr.innerHTML = "";
+        (pickLang(activeConfig.about.tags, currentLang) || []).forEach(t => { const s = document.createElement("span"); s.className = "tag-chip"; s.textContent = t; tr.appendChild(s); });
+      } else ac.style.display = "none";
+      document.getElementById("drawerTitle").textContent = ui.drawerTitle;
+      document.getElementById("drawerSubtitle").textContent = ui.drawerSubtitle;
+      document.getElementById("footerText").textContent = ui.copyright(new Date().getFullYear(), name);
+    }
+    function populateDrawer() {
+      document.getElementById("inpName").value = pickLang(activeConfig.name, currentLang);
+      document.getElementById("inpHandle").value = activeConfig.handle || "";
+      document.getElementById("inpLocation").value = pickLang(activeConfig.location, currentLang);
+      document.getElementById("inpAvatar").value = activeConfig.avatarUrl || "";
+      document.getElementById("inpBio").value = pickLang(activeConfig.bio, currentLang);
+      document.getElementById("inpEmail").value = activeConfig.email || "";
+      const c = document.getElementById("linksEditorContainer"); c.innerHTML = "";
+      activeConfig.links.forEach((l, i) => {
+        const b = document.createElement("div"); b.className = "link-editor-item";
+        const h = document.createElement("div"); h.className = "link-editor-head"; h.textContent = l.name;
+        const hi = document.createElement("input"); hi.className = "field-input"; hi.value = l.handle || ""; hi.placeholder = "Handle";
+        hi.addEventListener("input", () => { activeConfig.links[i].handle = hi.value; renderPage(); });
+        const ui = document.createElement("input"); ui.className = "field-input"; ui.value = l.url || ""; ui.placeholder = "https://...";
+        ui.addEventListener("input", () => { activeConfig.links[i].url = ui.value; renderPage(); });
+        b.append(h, hi, ui); c.appendChild(b);
+      });
+    }
+    const openDrawer = () => { populateDrawer(); document.getElementById("drawerBackdrop").classList.add("open"); document.getElementById("editDrawer").classList.add("open"); };
+    const closeDrawer = () => { document.getElementById("drawerBackdrop").classList.remove("open"); document.getElementById("editDrawer").classList.remove("open"); };
+    function init() {
+      applyTheme(currentTheme); renderPage();
+      document.getElementById("themeToggle").addEventListener("click", () => applyTheme(currentTheme === "dark" ? "light" : "dark"));
+      document.getElementById("langToggle").addEventListener("click", () => { currentLang = currentLang === "en" ? "km" : "en"; storageSet(STORAGE_KEY_LANG, currentLang); renderPage(); });
+      document.getElementById("shareBtn").addEventListener("click", async () => {
+        const ui = UI_TEXT[currentLang] || UI_TEXT.en, u = window.location.href;
+        if (navigator.share && /^https?:/i.test(u)) { try { await navigator.share({ title: pickLang(activeConfig.name, currentLang), url: u }); return; } catch {} }
+        copyText(u).then(() => showToast(ui.copiedLink)).catch(() => showToast(ui.copiedLink));
+      });
+      document.getElementById("editToggle").addEventListener("click", openDrawer);
+      document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+      document.getElementById("inpName").addEventListener("input", e => { activeConfig.name[currentLang] = e.target.value; activeConfig.initials = getInitials(e.target.value, "TC"); renderPage(); });
+      document.getElementById("inpHandle").addEventListener("input", e => { activeConfig.handle = e.target.value; renderPage(); });
+      document.getElementById("inpLocation").addEventListener("input", e => { activeConfig.location[currentLang] = e.target.value; renderPage(); });
+      document.getElementById("inpAvatar").addEventListener("input", e => { activeConfig.avatarUrl = e.target.value; renderPage(); });
+      document.getElementById("inpBio").addEventListener("input", e => { activeConfig.bio[currentLang] = e.target.value; renderPage(); });
+      document.getElementById("inpEmail").addEventListener("input", e => { activeConfig.email = e.target.value; renderPage(); });
+      document.getElementById("resetConfigBtn").addEventListener("click", () => { activeConfig = cloneConfig(CONFIG); populateDrawer(); renderPage(); showToast((UI_TEXT[currentLang] || UI_TEXT.en).resetDone); });
+      document.getElementById("copyConfigBtn").addEventListener("click", () => { copyText(`const CONFIG = ${JSON.stringify(activeConfig, null, 2)};`).then(() => showToast((UI_TEXT[currentLang] || UI_TEXT.en).copiedConfig)); });
+    }
+    init();
+  </script>
+</body>
+</html>
